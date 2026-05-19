@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Lato:wght@300;400;700;900&display=swap');
+
+:root {
+  --mahogany:  #2E1209;
+  --walnut:    #4A2010;
+  --oak:       #7A4F2C;
+  --amber:     #C4843A;
+  --gold:      #D4A853;
+  --gold-lt:   #E8C97A;
+  --parchment: #F5E6C8;
+  --cream:     #FDF6E8;
+  --ivory:     #FEFCF5;
+  --text-dark: #1C0F07;
+  --text-mid:  #4A2E1A;
+  --text-lt:   #7A5C40;
+  --border:    #D4B896;
+  --shadow:    rgba(46, 18, 9, 0.12);
+  --shadow-md: rgba(46, 18, 9, 0.22);
+  --shadow-lg: rgba(46, 18, 9, 0.35);
+  --success:   #4A7C59;
+  --danger:    #8B2020;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--ivory);
+  color: var(--text-dark);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1.2;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+input, textarea, select { font-family: 'Lato', sans-serif; }
+img { max-width: 100%; display: block; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--parchment); }
+::-webkit-scrollbar-thumb { background: var(--oak); border-radius: 3px; }
+
+/* ─── Utility ─────────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .75rem 1.75rem;
+  background: var(--mahogany); color: var(--gold);
+  border: none; border-radius: 2px;
+  font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  transition: all .25s;
+}
+.btn-primary:hover { background: var(--walnut); transform: translateY(-1px); box-shadow: 0 4px 16px var(--shadow-md); }
+.btn-primary:disabled { opacity: .5; pointer-events: none; }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.6rem;
+  background: transparent; color: var(--mahogany);
+  border: 1.5px solid var(--mahogany); border-radius: 2px;
+  font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  transition: all .25s;
+}
+.btn-secondary:hover { background: var(--mahogany); color: var(--gold); }
+
+.btn-gold {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .75rem 1.75rem;
+  background: var(--gold); color: var(--mahogany);
+  border: none; border-radius: 2px;
+  font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  transition: all .25s;
+}
+.btn-gold:hover { background: var(--amber); transform: translateY(-1px); }
+.btn-gold:disabled { opacity: .5; pointer-events: none; }
+
+.btn-danger {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .6rem 1.2rem;
+  background: var(--danger); color: #fff;
+  border: none; border-radius: 2px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  transition: all .2s;
+}
+.btn-danger:hover { opacity: .85; }
+
+.input-field {
+  width: 100%; padding: .8rem 1rem;
+  border: 1.5px solid var(--border); border-radius: 2px;
+  background: var(--cream); color: var(--text-dark);
+  font-size: .95rem; transition: border-color .2s;
+}
+.input-field:focus { outline: none; border-color: var(--oak); }
+
+.section-label {
+  display: block;
+  font-size: .7rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: .4rem;
+}
+
+.divider { width: 60px; height: 2px; background: var(--gold); margin: 1rem 0; }
+
+.page-wrap { padding-top: 70px; min-height: 100vh; }
+
+.alert {
+  padding: .9rem 1.2rem; border-radius: 2px;
+  font-size: .88rem; margin-bottom: 1.2rem;
+}
+.alert-error   { background: #FAE8E8; color: var(--danger);  border-left: 3px solid var(--danger); }
+.alert-success { background: #E8F5EE; color: var(--success); border-left: 3px solid var(--success); }

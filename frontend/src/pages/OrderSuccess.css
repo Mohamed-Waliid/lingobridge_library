@@ -1,0 +1,137 @@
+.success-page {
+  min-height: 100vh;
+  background: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem 4rem;
+}
+.success-container { width: 100%; }
+.success-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3.5rem 3rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 16px 60px var(--shadow);
+}
+
+/* Animated checkmark */
+.success-icon-wrap {
+  position: relative;
+  width: 90px; height: 90px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.success-icon {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: var(--mahogany);
+  border: 3px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  color: var(--gold);
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative; z-index: 1;
+}
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  animation: ripple 1.5s ease-out infinite;
+}
+.ring-1 { width: 80px; height: 80px; animation-delay: 0.2s; }
+.ring-2 { width: 90px; height: 90px; animation-delay: 0.5s; }
+@keyframes ripple {
+  0% { opacity: 0.6; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+.success-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.15;
+}
+.success-desc {
+  font-size: 0.92rem;
+  color: var(--text-light);
+  line-height: 1.75;
+  max-width: 440px;
+}
+.success-loading {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* Order detail box */
+.order-detail-box {
+  width: 100%;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  text-align: left;
+}
+.order-detail-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+.order-id-tag {
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; color: var(--oak);
+  font-family: monospace;
+}
+.order-items { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.order-item-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.order-item-name { font-size: 0.88rem; color: var(--text-dark); }
+.order-item-price { font-size: 0.88rem; font-weight: 700; color: var(--text-mid); flex-shrink: 0; }
+.order-total-row {
+  display: flex; justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--cream);
+  font-size: 0.95rem; color: var(--text-dark);
+}
+.order-status-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.6rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.order-status {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 2px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.order-status.confirmed { background: #D1FAE5; color: #065F46; }
+.order-status.pending_payment { background: #FEF3C7; color: #92400E; }
+.order-status.payment_failed { background: #FEE2E2; color: #991B1B; }
+.order-date { font-size: 0.78rem; color: var(--text-light); }
+
+.success-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+.success-footer-note {
+  font-size: 0.78rem; color: var(--text-light);
+  margin-top: 0.25rem;
+}
+.success-footer-note strong { color: var(--text-mid); }
+
+@media (max-width: 500px) {
+  .success-card { padding: 2.5rem 1.5rem; }
+  .success-actions { flex-direction: column; width: 100%; }
+  .success-actions a { justify-content: center; }
+}
